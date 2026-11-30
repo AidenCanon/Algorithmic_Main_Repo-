@@ -112,8 +112,13 @@ def main():
     #print(selected)
     selected, prev_selected = check_policy(selected)
     # Generate and display the report for the selected tickets and any issues.
-    show_report("Open Tickets", "Previous selection policy", prev_selected, issues)
-    show_report("Open Tickets", "Follow-up policy", selected, issues)
+    show_report(
+        "Previous Follow-up Selection",
+        "Previous selection policy",
+        prev_selected,
+        issues,
+    )
+    show_report("Follow-up Tickets", "Follow-up policy", selected, issues)
     # Entry point for the script.
 if __name__ == "__main__":
     # Call the main function to execute the script.
