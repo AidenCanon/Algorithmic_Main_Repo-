@@ -1,5 +1,6 @@
 
 from Catalog_Data import BOOKS, validate_book_ids
+from growth_examples import first_id, all_ids, ordered_pairs, halving_sizes
 
 
 
@@ -26,14 +27,6 @@ def indexed_lookup(index, book_id):
 
 def record_builder(size):
     return [{"id": book_id} for book_id in range(size)]
-
-
-def find_Book(records, book_id):
-    comparisons = 0
-    for book in records:
-        if book["id"] == book_id:
-            return book
-    return None
 
 
 def main():
