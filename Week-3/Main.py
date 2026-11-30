@@ -2,7 +2,7 @@
 
 from collections import deque
 
-from TicketData import TICKETS, SUPPORTED_CATEGORIES
+from TicketData import ALLOWED_PRIORITIES, TICKETS, SUPPORTED_CATEGORIES
 from Ticket_Display import display_state, display_tickets
 
 
@@ -33,7 +33,8 @@ def indexed_lookup(registry, ticket_id):
 
 
 def update_priority(registry, ticket_id, priority):
-
+    if priority not in ALLOWED_PRIORITIES:
+        raise ValueError(f"Unsupported priority: {priority}")
     ticket = registry.get(ticket_id)
     if not ticket:
         return False
@@ -42,7 +43,8 @@ def update_priority(registry, ticket_id, priority):
 
 
 def filter_by_category(registry, category):
-
+    if category not in SUPPORTED_CATEGORIES:
+        raise ValueError(f"Unsupported category: {category}")
     result = []
     for ticket in registry.values():
         if ticket.get("category") == category:
@@ -145,7 +147,7 @@ def main():
 
     print("Process next:", process_next(state))
     print("Process next:", process_next(state))
-    state["registry"]["T302"]["priority"] = "urgent"
+    update_priority(state["registry"], "T302", "normal")
     print("Updated T302 priority before undo:", state["registry"]["T302"]["priority"])
     display_state("After processing T301 and T302", state)
 
@@ -184,7 +186,7 @@ def main():
     print("Removed from stale queue:", removed)
     print("Original queue is unchanged:", stale_queue)
 
-    update_priority(thursday_state["registry"], "T301", "urgent")
+    update_priority(thursday_state["registry"], "T301", "high")
     print("Cancel open T304:", cancel_ticket(thursday_state, "T304"))
 
     before_rejections = {

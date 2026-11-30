@@ -1,6 +1,7 @@
 """Small fictional campus-help-desk records for AL03."""
 
 SUPPORTED_CATEGORIES = {"account", "network", "software", "classroom"}
+ALLOWED_PRIORITIES = {"low", "normal", "high"}
 
 TICKETS = [
     {
