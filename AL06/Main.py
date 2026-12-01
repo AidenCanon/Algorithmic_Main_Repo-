@@ -7,6 +7,7 @@ CHOICE = "fundraiser"
 
 
 def recursive_total(node, included_status):
+    """Return the included entry amounts in a nested record recursively."""
     validate_node(node)
     if node["type"] == "entry":
         return node["amount"] if node["status"] == included_status else 0
@@ -17,6 +18,7 @@ def recursive_total(node, included_status):
 
 
 def iterative_total(node, included_status):
+    """Return the included entry amounts in a nested record with a stack."""
     stack = [node]
     total = 0
     while stack:

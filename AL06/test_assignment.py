@@ -61,18 +61,24 @@ def assignment_checks():
     check_totals(mixed, 14)
     # Check totals for a group containing the nested mixed group.
     check_totals(make_group("Additional container", [mixed]), 14)
-    
-    # Malformed excluded entry should raise a ValueError when checked.
-    malformed_excluded_entry = make_entry("Invalid pledge", -1, "pledged")
+
+    invalid_records = [
+        make_entry("Invalid pledge", -1, "pledged"),
+        make_group("Malformed group", "not a list"),
+        make_entry("Invalid amount type", True, "received"),
+    ]
+
+    # Invalid excluded entries and malformed records should raise ValueError.
     for total_function in (recursive_total, iterative_total):
-        try:
-            total_function(malformed_excluded_entry, included_status)
-        except ValueError:
-            pass
-        else:
-            raise AssertionError(
-                f"{total_function.__name__} accepted malformed excluded data"
-            )
+        for invalid_record in invalid_records:
+            try:
+                total_function(invalid_record, included_status)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(
+                    f"{total_function.__name__} accepted malformed data"
+                )
 
 
 if __name__ == "__main__":
