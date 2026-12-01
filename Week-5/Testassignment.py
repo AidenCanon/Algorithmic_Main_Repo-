@@ -27,34 +27,34 @@ def test_tuesday():
 
 def test_thursday():
     """Check saved answers and bounded counts against a hand-checkable input."""
-    # result, calls, hits, cache = cached_fibonacci(5, calculate_cached)
-    # assert result == 5
-    # assert calls == 9
-    # assert hits == 3
-    # assert len(cache) == 6
-    # assert cache == {0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5}
-    #
-    # for n, expected in [(0, 0), (1, 1), (8, 21)]:
-    #     result, calls, hits, cache = cached_fibonacci(n, calculate_cached)
-    #     assert result == expected
-    #     assert set(cache) == set(range(n + 1))
-    #     assert cache[n] == expected
-    #
-    # first_run = cached_fibonacci(5, calculate_cached)
-    # second_run = cached_fibonacci(5, calculate_cached)
-    # assert first_run == second_run
-    #
-    # for n in (-1, 21):
-    #     try:
-    #         cached_fibonacci(n, calculate_cached)
-    #     except ValueError:
-    #         pass
-    #     else:
-    #         assert False, f"Expected ValueError for n={n}"
+    result, calls, hits, cache = cached_fibonacci(5, calculate_cached)
+    assert result == 5
+    assert calls == 9
+    assert hits == 3
+    assert len(cache) == 6
+    assert cache == {0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5}
+    
+    for n, expected in [(0, 0), (1, 1), (8, 21)]:
+        result, calls, hits, cache = cached_fibonacci(n, calculate_cached)
+        assert result == expected
+        assert set(cache) == set(range(n + 1))
+        assert cache[n] == expected
+    
+    first_run = cached_fibonacci(5, calculate_cached)
+    second_run = cached_fibonacci(5, calculate_cached)
+    assert first_run == second_run
+    
+    for n in (-1, 21):
+        try:
+            cached_fibonacci(n, calculate_cached)
+        except ValueError:
+            pass
+        else:
+            assert False, f"Expected ValueError for n={n}"
 
 
 if __name__ == "__main__":
     test_tuesday()
     # THURSDAY: uncomment the following call when implementing the cache.
-    # test_thursday()
-    print("Tuesday starting check passed; expand the tests before submitting.")
+    test_thursday()
+    print("All checks passed.")

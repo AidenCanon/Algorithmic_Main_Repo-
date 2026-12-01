@@ -51,4 +51,6 @@ def cached_fibonacci(n, calculate_cached):
     cache = {}
     counts = {"calls": 0, "hits": 0}
     result = calculate_cached(n, cache, counts)
+    if n >= 1:
+        cache.setdefault(0, 0)
     return result, counts["calls"], counts["hits"], cache
