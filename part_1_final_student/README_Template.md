@@ -32,10 +32,20 @@ understand your work; detailed results stay in the app/tests.
 For AI help, state its purpose and what you checked, changed or rejected. No AI use
 is required.]
 
-- Any starters that were there i did use. 
+- Any starters that were there i did use.
 - I also looked back at some code previously used by cash for support to better understand how to set it up.
 - Finally No AI Was Used.
 
 ## Instructor Comments
 
-[Reserved for instructor feedback.]
+### Quality Work
+
+- Both badge-scan approaches report R204, R101, and R330 in first-repeat order. Your tests also cover badge identity, repeated occurrences, and unchanged input.
+- Your BFS returns the required three-connection route and reroutes correctly when Shortcut is closed; the tests also check blocked endpoints and no-route cases.
+- You repaired the support ranking so all candidates are scored before the limit, and the displayed H04/H05 values match the weighted-union rule. Your tests check independent scores, ordering, boundaries, and source preservation.
+
+### Suggested Improvements
+
+- Your C note accurately describes weighted matched tags over the weighted union and ranking before applying the limit. Make the repair evidence more explicit by naming the corrected top two (H01, H03) and the independently checked H05 score (4/8 = 0.5). Keep the limit clear: a tag score does not establish source quality or a successful support resolution.
+- Your assistance note identifies the starter, a prior code reference, and that you did not use AI. Add which behavior you independently checked or changed after consulting that reference. Your debugging note usefully identifies the `records` spelling issue; briefly state how you confirmed the correction.
+- The filled personal notes are in `README_Template.md`, while the folder's `README.md` is the supplied starter/output guide. The instructions request a personal `README.md`; You should have renamed the filled notes to that filename before submitting and keep the guide separate.
